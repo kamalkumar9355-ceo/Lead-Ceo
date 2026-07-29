@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leadceo — B2B Lead Generation & Email Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════
+   DESIGN TOKENS  —  Teal-Slate professional palette
+   Primary:   Deep Teal   #0D7377
+   Accent:    Warm Gold   #C9A84C
+   Dark:      Charcoal    #1A2332
+   Bg light:  Soft Cream  #F7F8F6
+══════════════════════════════════════════════ */
+:root{
+  --teal:   #0D7377;
+  --teal2:  #0F8A8F;
+  --teal3:  #14BDBD;
+  --teal-lt:#E6F4F4;
+  --gold:   #C9A84C;
+  --gold2:  #E8C46A;
+  --dark:   #1A2332;
+  --dark2:  #243044;
+  --dark3:  #2E3C52;
+  --slate:  #5A6A7E;
+  --slate2: #8A97A8;
+  --border: #E4E9EF;
+  --border2:#CDD5DE;
+  --bg:     #FFFFFF;
+  --bg2:    #F7F8F6;
+  --bg3:    #EEF1F5;
+  --text:   #1A2332;
+  --text2:  #3A4A5C;
+  --shadow: 0 2px 8px rgba(13,115,119,.07), 0 1px 3px rgba(0,0,0,.04);
+  --shadow2:0 8px 32px rgba(13,115,119,.10), 0 2px 8px rgba(0,0,0,.05);
+  --shadow3:0 20px 60px rgba(26,35,50,.12), 0 4px 16px rgba(0,0,0,.06);
+}
+
+/* ══════════════════════════════════════════════  RESET */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ══════════════════════════════════════════════  PAGE SYSTEM */
+.page{display:none;animation:pageIn .35s cubic-bezier(.22,1,.36,1)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════════════════════  TYPOGRAPHY */
+.display{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.07;letter-spacing:-.03em}
+h1.display{font-size:clamp(2.4rem,5vw,4rem)}
+h2.display{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+h3.display{font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.eyebrow::before{content:'';display:block;width:18px;height:2px;background:var(--teal);border-radius:2px}
+
+/* ══════════════════════════════════════════════  BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.88rem;border-radius:10px;padding:12px 24px;transition:all .2s cubic-bezier(.4,0,.2,1);white-space:nowrap;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 4px 14px rgba(13,115,119,.28)}
+.btn-primary:hover{background:var(--teal2);box-shadow:0 8px 24px rgba(13,115,119,.38);transform:translateY(-1px)}
+.btn-primary svg{transition:transform .2s}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-outline{background:transparent;color:var(--dark);border:1.5px solid var(--border2)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-lt);transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 4px 14px rgba(201,168,76,.3)}
+.btn-gold:hover{box-shadow:0 8px 24px rgba(201,168,76,.4);transform:translateY(-1px)}
+.btn-white{background:#fff;color:var(--teal);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.btn-white:hover{box-shadow:0 8px 24px rgba(0,0,0,.16);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════════════  NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:400;background:rgba(255,255,255,.95);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--border);height:66px;display:flex;align-items:center;padding:0 56px;justify-content:space-between;transition:box-shadow .3s}
+nav.raised{box-shadow:var(--shadow2)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-.025em;color:var(--dark)}
+.logo-gem{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--teal3));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(13,115,119,.3)}
+.logo-gem svg{width:16px;height:16px;fill:#fff}
+.nav-center{display:flex;gap:2px}
+.nav-link{font-size:.86rem;font-weight:500;color:var(--slate);padding:7px 13px;border-radius:8px;cursor:pointer;transition:color .18s,background .18s}
+.nav-link:hover,.nav-link.active{color:var(--dark);background:var(--bg3)}
+.nav-link.active{color:var(--teal);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:10px}
+
+/* ══════════════════════════════════════════════  LAYOUT UTILS */
+.section{padding:96px 56px}
+.inner{max-width:1080px;margin:0 auto}
+.inner-sm{max-width:740px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:60px}
+.sec-head .lead{margin:16px auto 0;color:var(--slate);max-width:520px;font-size:.96rem;line-height:1.78}
+
+/* ══════════════════════════════════════════════  SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════════
+   ===  HOME PAGE  ===
+══════════════════════════════════════════════ */
+
+/* HERO */
+.hero{padding:140px 56px 0;background:var(--bg);position:relative;overflow:hidden;min-height:100vh}
+.hero-grid{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:52px 52px;opacity:.45;pointer-events:none}
+.hero-glow{position:absolute;top:-100px;right:-80px;width:640px;height:640px;background:radial-gradient(circle,rgba(13,115,119,.07),transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:60px;left:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.05),transparent 65%);pointer-events:none}
+.hero-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:2}
+.hero-left{padding-bottom:80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-lt);border:1px solid rgba(13,115,119,.2);padding:5px 14px 5px 8px;border-radius:100px;font-size:.73rem;font-weight:600;color:var(--teal);margin-bottom:26px;animation:fadeUp .6s ease forwards;opacity:0;animation-delay:.05s}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{color:var(--dark);animation:fadeUp .7s ease forwards;opacity:0;animation-delay:.15s}
+.hero h1 .accent{color:var(--teal)}
+.hero h1 .gold{color:var(--gold)}
+.hero-sub{margin-top:22px;font-size:1rem;color:var(--slate);line-height:1.8;animation:fadeUp .7s ease forwards;opacity:0;animation-delay:.27s}
+.hero-sub strong{color:var(--text2);font-weight:600}
+.hero-ctas{margin-top:38px;display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .7s ease forwards;opacity:0;animation-delay:.38s}
+.hero-trust{margin-top:36px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;animation:fadeUp .7s ease forwards;opacity:0;animation-delay:.48s}
+.trust-pill{font-size:.78rem;font-weight:600;color:var(--slate);background:var(--bg2);border:1px solid var(--border);padding:5px 12px;border-radius:100px}
+.trust-pill span{color:var(--teal)}
+
+/* 3D Dashboard Visual */
+.hero-right{padding-bottom:40px;animation:fadeUp .8s ease forwards;opacity:0;animation-delay:.32s;perspective:1000px}
+.dash-scene{transform-style:preserve-3d;animation:tiltFloat 7s ease-in-out infinite}
+@keyframes tiltFloat{0%,100%{transform:rotateX(5deg) rotateY(-7deg)}50%{transform:rotateX(7deg) rotateY(-5deg)}}
+.dash-wrap{position:relative;padding:20px 24px 32px}
+.dash-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 26px 22px;box-shadow:var(--shadow3);transform-style:preserve-3d}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.dash-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.85rem;color:var(--dark)}
+.dash-live{display:flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;color:#22C55E}
+.dash-live-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:blink 1.5s infinite}
+.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.ds{background:var(--bg2);border-radius:12px;padding:12px 10px;text-align:center}
+.ds-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.25rem;color:var(--dark)}
+.ds-l{font-size:.65rem;color:var(--slate2);margin-top:2px;font-weight:500}
+.bar-row{margin-bottom:9px}
+.bar-label{display:flex;justify-content:space-between;font-size:.66rem;color:var(--slate);margin-bottom:5px}
+.bar-track{background:var(--bg3);border-radius:100px;height:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px}
+.bf-teal{background:linear-gradient(90deg,var(--teal),var(--teal3));width:55%;animation:growBar 1.4s .8s ease both}
+.bf-green{background:linear-gradient(90deg,#10B981,#34D399);width:38%;animation:growBar 1.4s 1s ease both}
+.bf-gold{background:linear-gradient(90deg,var(--gold),var(--gold2));width:72%;animation:growBar 1.4s 1.2s ease both}
+@keyframes growBar{from{width:0}to{}}
+
+/* Float chips */
+.fc{position:absolute;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow3);display:flex;align-items:center;gap:9px;transform:translateZ(28px);white-space:nowrap}
+.fc-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.fc-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:.95rem;color:var(--dark)}
+.fc-l{font-size:.63rem;color:var(--slate);font-weight:500}
+.fc-a{bottom:-18px;left:-16px;animation:chipA 4s ease-in-out infinite}
+.fc-b{top:-16px;right:-10px;animation:chipB 5s ease-in-out infinite}
+@keyframes chipA{0%,100%{transform:translateZ(28px) translateY(0)}50%{transform:translateZ(28px) translateY(-7px)}}
+@keyframes chipB{0%,100%{transform:translateZ(28px) translateY(-3px)}50%{transform:translateZ(28px) translateY(4px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CLIENTS STRIP ── */
+.clients-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:26px 56px}
+.cs-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.cs-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--slate2);white-space:nowrap;flex-shrink:0}
+.cs-sep{width:1px;height:22px;background:var(--border2);flex-shrink:0}
+.cs-logos{display:flex;flex-wrap:wrap}
+.cc{padding:7px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:700;color:var(--slate2);border-right:1px solid var(--border);cursor:pointer;transition:color .18s,background .18s;white-space:nowrap}
+.cc:last-child{border-right:none}
+.cc:hover{color:var(--teal);background:var(--teal-lt)}
+
+/* ── KPI STRIP ── */
+.kpi-strip{background:var(--dark);padding:0 56px}
+.kpi-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid rgba(255,255,255,.07)}
+.kpi-tile{padding:36px 28px;border-right:1px solid rgba(255,255,255,.07);cursor:pointer;transition:background .22s;position:relative}
+.kpi-tile:hover{background:rgba(255,255,255,.04)}
+.kpi-tile::after{content:'↗';position:absolute;top:16px;right:16px;font-size:.72rem;color:rgba(255,255,255,.18);transition:color .2s}
+.kpi-tile:hover::after{color:var(--teal3)}
+.kpi-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;margin-bottom:7px}
+.kpi-n em{color:var(--teal3);font-style:normal}
+.kpi-l{font-size:.78rem;color:rgba(255,255,255,.42);font-weight:500;line-height:1.4}
+.kpi-sub{font-size:.68rem;color:rgba(255,255,255,.22);margin-top:3px}
+
+/* ══════════════════════════════════════════════
+   ===  ABOUT PAGE  ===
+══════════════════════════════════════════════ */
+.about-hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);padding:120px 56px 80px;position:relative;overflow:hidden}
+.about-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(13,115,119,.18),transparent 60%);pointer-events:none}
+.about-hero-inner{max-width:1080px;margin:0 auto}
+.about-hero h1{color:#fff;max-width:680px}
+.about-hero p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.8;max-width:580px;margin-top:20px}
+.about-section{padding:96px 56px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.about-left h2{color:var(--dark);margin-bottom:18px}
+.about-quote{border-left:3px solid var(--teal);padding-left:20px;margin-bottom:24px}
+.about-quote p{font-size:.98rem;color:var(--text2);line-height:1.82}
+.about-quote p+p{margin-top:14px}
+.about-quote strong{color:var(--dark);font-weight:700}
+.about-closer{background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:14px;padding:20px 22px;margin-top:24px}
+.about-closer p{color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.about-right{display:flex;flex-direction:column;gap:14px}
+.value-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px 22px;display:flex;align-items:flex-start;gap:14px;transition:border-color .22s,transform .22s,box-shadow .22s}
+.value-card:hover{border-color:rgba(13,115,119,.25);transform:translateX(4px);box-shadow:var(--shadow2)}
+.vc-ico{width:42px;height:42px;border-radius:11px;background:var(--teal-lt);border:1px solid rgba(13,115,119,.15);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.vc-ico.gold-ico{background:#FEF9EE;border-color:rgba(201,168,76,.2)}
+.value-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.92rem;color:var(--dark);margin-bottom:4px}
+.value-card p{font-size:.83rem;color:var(--slate);line-height:1.6}
+.expertise-band{background:var(--dark);padding:80px 56px}
+.eb-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.eb-left h2{color:#fff;margin-bottom:16px}
+.eb-left p{color:rgba(255,255,255,.6);font-size:.92rem;line-height:1.78;margin-bottom:12px}
+.eb-highlight{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 22px;margin-top:20px}
+.eb-highlight p{color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.75;margin:0}
+.eb-highlight strong{color:var(--teal3)}
+.eb-right{display:flex;flex-direction:column;gap:14px}
+.eb-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;transition:background .2s,border-color .2s}
+.eb-stat:hover{background:rgba(255,255,255,.07);border-color:rgba(13,115,119,.3)}
+.eb-ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.ico-t{background:rgba(13,115,119,.2)}
+.ico-g{background:rgba(34,197,94,.15)}
+.ico-a{background:rgba(201,168,76,.15)}
+.ico-p{background:rgba(168,85,247,.15)}
+.eb-stat-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;line-height:1}
+.eb-stat-l{font-size:.76rem;color:rgba(255,255,255,.42);margin-top:3px;font-weight:500}
+
+/* ══════════════════════════════════════════════
+   ===  HOW IT WORKS PAGE  ===
+══════════════════════════════════════════════ */
+.hiw-hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:120px 56px 72px}
+.hiw-hero-inner{max-width:1080px;margin:0 auto}
+.hiw-hero h1{color:var(--dark);max-width:640px}
+.hiw-hero p{color:var(--slate);font-size:1rem;line-height:1.8;max-width:560px;margin-top:18px}
+.hiw-steps{padding:80px 56px;background:var(--bg)}
+.steps-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:34px 28px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .25s,transform .28s,box-shadow .28s;transform-style:preserve-3d}
+.step-card:hover{border-color:rgba(13,115,119,.3);transform:perspective(700px) translateY(-6px) rotateX(2deg);box-shadow:var(--shadow3)}
+.step-line{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal3));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.step-card:hover .step-line{transform:scaleX(1)}
+.step-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--teal3);text-transform:uppercase;margin-bottom:14px}
+.step-ico{width:50px;height:50px;border-radius:13px;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;transition:transform .22s}
+.step-card:hover .step-ico{transform:scale(1.06)}
+.step-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--dark);margin-bottom:9px;letter-spacing:-.01em}
+.step-card p{font-size:.84rem;color:var(--slate);line-height:1.7}
+.step-more{margin-top:18px;display:flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;color:var(--teal);opacity:0;transform:translateX(-5px);transition:opacity .22s,transform .22s}
+.step-card:hover .step-more{opacity:1;transform:translateX(0)}
+.hiw-commitment{background:var(--bg2);padding:80px 56px;border-top:1px solid var(--border)}
+.commit-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.commit-left h2{color:var(--dark);margin-bottom:20px}
+.commit-left p{font-size:.92rem;color:var(--slate);line-height:1.78;margin-bottom:12px}
+.commit-box{background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:16px;padding:26px 26px;margin-top:22px}
+.commit-box p{color:#fff;font-size:.9rem;line-height:1.75}
+.commit-box strong{color:var(--teal3)}
+.commit-right{display:flex;flex-direction:column;gap:12px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:12px;transition:border-color .2s,transform .2s}
+.check-item:hover{border-color:rgba(13,115,119,.2);transform:translateX(3px)}
+.ck{flex-shrink:0;margin-top:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal3));display:flex;align-items:center;justify-content:center}
+.ck svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.check-item span{font-size:.86rem;color:var(--text2);line-height:1.55}
+
+/* ══════════════════════════════════════════════
+   ===  RESULTS PAGE  ===
+══════════════════════════════════════════════ */
+.results-hero{background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 60%,#0B5F63 100%);padding:120px 56px 72px;position:relative;overflow:hidden}
+.results-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 60%);pointer-events:none}
+.rh-inner{max-width:1080px;margin:0 auto}
+.results-hero h1{color:#fff}
+.results-hero p{color:rgba(255,255,255,.72);font-size:1rem;line-height:1.8;max-width:560px;margin-top:18px}
+.results-body{padding:80px 56px;background:var(--bg)}
+.rb-inner{max-width:1080px;margin:0 auto}
+.kpi-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:60px}
+.kpi-big-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:44px 36px;cursor:pointer;transition:border-color .25s,transform .28s,box-shadow .28s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.kpi-big-card:hover{border-color:rgba(13,115,119,.3);transform:perspective(700px) translateY(-6px) rotateX(2deg);box-shadow:var(--shadow3)}
+.kbc-line{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal3))}
+.kbc-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:3.4rem;font-weight:800;letter-spacing:-.05em;color:var(--teal);line-height:1;margin-bottom:8px}
+.kbc-label{font-size:.9rem;font-weight:600;color:var(--dark);margin-bottom:10px;font-family:'Plus Jakarta Sans',sans-serif}
+.kbc-desc{font-size:.85rem;color:var(--slate);line-height:1.7}
+.kbc-tag{display:inline-block;background:var(--teal-lt);color:var(--teal);font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:14px;letter-spacing:.04em}
+.results-ring-section{background:var(--bg2);padding:72px 56px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ring-inner{max-width:1080px;margin:0 auto}
+.ring-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.ring-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;transition:border-color .25s,transform .25s,box-shadow .25s}
+.ring-card:hover{border-color:rgba(13,115,119,.25);transform:translateY(-5px);box-shadow:var(--shadow3)}
+.svg-ring{width:90px;height:90px;margin:0 auto 18px}
+.svg-ring svg{width:90px;height:90px;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--bg3);stroke-width:7}
+.ring-fill{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 2s ease}
+.ring-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.9rem;font-weight:800;color:var(--dark)}
+.ring-l{font-size:.78rem;color:var(--slate);font-weight:500;margin-top:6px}
+.ring-d{font-size:.82rem;color:var(--slate);line-height:1.65;border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+
+/* ══════════════════════════════════════════════
+   ===  CLIENTS PAGE  ===
+══════════════════════════════════════════════ */
+.clients-hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:120px 56px 72px}
+.ch-inner{max-width:1080px;margin:0 auto}
+.clients-hero h1{color:var(--dark)}
+.clients-hero p{color:var(--slate);font-size:1rem;line-height:1.8;max-width:540px;margin-top:18px}
+.clients-body{padding:80px 56px;background:var(--bg)}
+.clients-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.client-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 22px 24px;cursor:pointer;transition:border-color .25s,transform .28s,box-shadow .28s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.client-card:hover{border-color:rgba(13,115,119,.3);transform:perspective(600px) translateY(-6px) rotateX(2deg);box-shadow:var(--shadow3)}
+.cc-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal3));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.client-card:hover .cc-line{transform:scaleX(1)}
+.cc-init{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:800;color:#fff;margin-bottom:14px;box-shadow:0 4px 12px rgba(13,115,119,.22)}
+.client-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+.client-card p{font-size:.76rem;color:var(--slate);line-height:1.5}
+.cc-view{margin-top:12px;font-size:.72rem;font-weight:600;color:var(--teal);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:4px}
+.client-card:hover .cc-view{opacity:1}
+
+/* ══════════════════════════════════════════════
+   ===  FAQ PAGE  ===
+══════════════════════════════════════════════ */
+.faq-hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:120px 56px 72px}
+.fh-inner{max-width:1080px;margin:0 auto}
+.faq-hero h1{color:var(--dark)}
+.faq-hero p{color:var(--slate);font-size:1rem;line-height:1.8;max-width:520px;margin-top:18px}
+.faq-body{padding:80px 56px;background:var(--bg)}
+.faq-inner{max-width:740px;margin:0 auto}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.fi{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.fi.open{border-color:rgba(13,115,119,.22)}
+.fi-q{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:19px 22px;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.9rem;color:var(--dark);gap:14px}
+.fi-ico{width:26px;height:26px;border-radius:7px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--teal);flex-shrink:0;transition:transform .25s,background .25s}
+.fi.open .fi-ico{transform:rotate(45deg);background:var(--teal-lt)}
+.fi-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .28s;font-size:.86rem;color:var(--slate);line-height:1.75;padding:0 22px}
+.fi.open .fi-a{max-height:300px;padding:0 22px 20px}
+
+/* ══════════════════════════════════════════════
+   ===  CONTACT PAGE  ===
+══════════════════════════════════════════════ */
+.contact-hero{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:120px 56px 72px;position:relative;overflow:hidden}
+.contact-hero::before{content:'';position:absolute;bottom:-80px;right:-80px;width:450px;height:450px;background:radial-gradient(circle,rgba(13,115,119,.2),transparent 65%);pointer-events:none}
+.conh-inner{max-width:1080px;margin:0 auto}
+.contact-hero h1{color:#fff}
+.contact-hero p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.8;max-width:520px;margin-top:18px}
+.contact-body{padding:80px 56px;background:var(--bg)}
+.con-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.con-left h2{color:var(--dark);margin-bottom:18px}
+.con-left p{font-size:.92rem;color:var(--slate);line-height:1.78;margin-bottom:24px}
+.con-info{display:flex;flex-direction:column;gap:12px}
+.con-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:12px}
+.con-item-ico{width:36px;height:36px;border-radius:9px;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.con-item span{font-size:.86rem;color:var(--text2);font-weight:500}
+.contact-form{background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px 32px;box-shadow:var(--shadow2)}
+.contact-form h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--dark);margin-bottom:22px;letter-spacing:-.02em}
+.form-input{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'Inter',sans-serif;font-size:.88rem;color:var(--dark);outline:none;margin-bottom:10px;transition:border-color .2s}
+.form-input:focus{border-color:var(--teal)}
+.form-input::placeholder{color:var(--slate2)}
+textarea.form-input{resize:vertical;height:100px;line-height:1.6}
+.form-note{font-size:.74rem;color:var(--slate2);text-align:center;margin-top:8px}
+
+/* ══════════════════════════════════════════════
+   ===  MODAL (shared) ===
+══════════════════════════════════════════════ */
+.overlay{position:fixed;inset:0;background:rgba(26,35,50,.7);backdrop-filter:blur(14px);z-index:600;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:620px;width:100%;max-height:88vh;overflow-y:auto;padding:44px 44px 36px;position:relative;box-shadow:0 32px 80px rgba(26,35,50,.2);animation:modalIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;color:var(--slate);transition:background .18s,color .18s}
+.modal-close:hover{background:var(--border2);color:var(--dark)}
+.m-eye{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block}
+.modal h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:var(--dark);margin-bottom:4px}
+.m-rule{height:1px;background:var(--border);margin:20px 0}
+.modal p{font-size:.88rem;color:var(--slate);line-height:1.78;margin-bottom:10px}
+.modal ul{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.modal ul li{display:flex;align-items:flex-start;gap:9px;font-size:.86rem;color:var(--text2);line-height:1.6}
+.modal ul li::before{content:'';flex-shrink:0;margin-top:8px;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.ms{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:14px;text-align:center}
+.ms-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:800;color:var(--teal)}
+.ms-l{font-size:.7rem;color:var(--slate);margin-top:3px;font-weight:500}
+
+/* ══════════════════════════════════════════════
+   ===  HOME CTA BAND ===
+══════════════════════════════════════════════ */
+.cta-band{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 60%,#1E3050 100%);padding:96px 56px;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:-120px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(13,115,119,.18),transparent 65%);pointer-events:none}
+.cta-inner{max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.cta-inner h2{color:#fff;margin-bottom:16px}
+.cta-inner p{color:rgba(255,255,255,.58);font-size:.96rem;line-height:1.78;margin-bottom:40px}
+.cta-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta-field{flex:1;min-width:190px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:12px 18px;font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.cta-field::placeholder{color:rgba(255,255,255,.3)}
+.cta-field:focus{border-color:rgba(13,189,189,.4)}
+.cta-note{margin-top:12px;font-size:.72rem;color:rgba(255,255,255,.22)}
+
+/* ══════════════════════════════════════════════
+   ===  FOOTER ===
+══════════════════════════════════════════════ */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:56px 56px 32px}
+.foot-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px}
+.foot-brand .fl{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.025em;color:var(--dark);display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer}
+.fl-gem{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center}
+.fl-gem svg{width:12px;height:12px;fill:#fff}
+.foot-brand p{font-size:.82rem;color:var(--slate);line-height:1.7;max-width:220px}
+.foot-col h5{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate2);margin-bottom:14px}
+.foot-col ul{display:flex;flex-direction:column;gap:9px}
+.foot-col a{font-size:.83rem;color:var(--slate);cursor:pointer;transition:color .18s}
+.foot-col a:hover{color:var(--teal)}
+.foot-bottom{max-width:1080px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.76rem;color:var(--slate2)}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media(max-width:960px){
+  nav{padding:0 20px}
+  .nav-center{display:none}
+  .section,.about-section,.hiw-steps,.hiw-commitment,.results-body,.results-ring-section,.clients-body,.faq-body,.contact-body,.about-hero,.hiw-hero,.results-hero,.clients-hero,.faq-hero,.contact-hero,.cta-band{padding:72px 20px}
+  .clients-strip,.kpi-strip{padding:0 20px}
+  .hero{padding:120px 20px 0}
+  .hero-inner,.about-grid,.eb-inner,.commit-inner,.con-inner{grid-template-columns:1fr;gap:44px}
+  .hero-right,.eb-right-hide{display:none}
+  .kpi-inner{grid-template-columns:repeat(2,1fr)}
+  .steps-inner{grid-template-columns:1fr 1fr}
+  .kpi-cards{grid-template-columns:1fr}
+  .ring-cards{grid-template-columns:1fr}
+  .clients-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  footer{padding:44px 20px 24px}
+}
+@media(max-width:600px){
+  h1.display{font-size:2.1rem}
+  .kpi-inner{grid-template-columns:1fr 1fr}
+  .steps-inner{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .m-stats{grid-template-columns:1fr}
+  .cs-logos{flex-direction:column}
+  .cc{border-right:none;border-bottom:1px solid var(--border)}
+  .cc:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>
+    Leadceo
+  </div>
+  <div class="nav-center">
+    <span class="nav-link" id="nl-home"   onclick="showPage('home')">Home</span>
+    <span class="nav-link" id="nl-about"  onclick="showPage('about')">About</span>
+    <span class="nav-link" id="nl-how"    onclick="showPage('how')">How It Works</span>
+    <span class="nav-link" id="nl-results"onclick="showPage('results')">Results</span>
+    <span class="nav-link" id="nl-clients"onclick="showPage('clients')">Clients</span>
+    <span class="nav-link" id="nl-faq"    onclick="showPage('faq')">FAQ</span>
+  </div>
+  <div class="nav-right">
+    <span class="btn btn-outline" onclick="showPage('contact')">Contact</span>
+    <span class="btn btn-primary" onclick="openModal('m-book')">
+      Book a Call
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="badge-dot"></span>B2B Lead Generation &amp; Email Outreach</div>
+        <h1 class="display">Your Pipeline, <span class="accent">Fuelled.</span><br>Your Deals, <span class="gold">Closed.</span></h1>
+        <p class="hero-sub">We help B2B companies build a predictable pipeline of qualified prospects through strategic lead generation, email outreach, and demand generation campaigns.<br><br><strong>Think of us as an extension of your sales team.</strong></p>
+        <div class="hero-ctas">
+          <span class="btn btn-primary" onclick="openModal('m-book')">
+            Book a Free Strategy Call
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </span>
+          <span class="btn btn-outline" onclick="showPage('how')">See How It Works</span>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-pill"><span>160k+</span> Emails Sent</span>
+          <span class="trust-pill"><span>55%</span> Open Rate</span>
+          <span class="trust-pill"><span>384+</span> Leads Delivered</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="dash-wrap">
+          <div class="dash-scene">
+            <div class="dash-card">
+              <div class="dash-top">
+                <span class="dash-title">Live Campaign Overview</span>
+                <span class="dash-live"><span class="dash-live-dot"></span>Active</span>
+              </div>
+              <div class="dash-stats">
+                <div class="ds"><div class="ds-n">160k</div><div class="ds-l">Emails Sent</div></div>
+                <div class="ds"><div class="ds-n">55%</div><div class="ds-l">Open Rate</div></div>
+                <div class="ds"><div class="ds-n">384</div><div class="ds-l">Leads Out</div></div>
+              </div>
+              <div class="bar-row"><div class="bar-label"><span>Open Rate</span><span>55%</span></div><div class="bar-track"><div class="bar-fill bf-teal"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Reply Rate</span><span>8.3%</span></div><div class="bar-track"><div class="bar-fill bf-green"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Deliverability</span><span>97.2%</span></div><div class="bar-track"><div class="bar-fill bf-gold"></div></div></div>
+            </div>
+          </div>
+          <div class="fc fc-a"><div class="fc-ico" style="background:#D1FAE5">✅</div><div><div class="fc-n">+12</div><div class="fc-l">Positive replies today</div></div></div>
+          <div class="fc fc-b"><div class="fc-ico" style="background:#E6F4F4">📅</div><div><div class="fc-n">8–10</div><div class="fc-l">Meetings / month</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients Strip -->
+  <div class="clients-strip">
+    <div class="cs-inner">
+      <span class="cs-label">Active Clients</span>
+      <div class="cs-sep"></div>
+      <div class="cs-logos">
+        <span class="cc" onclick="showPage('clients')">M Cloud</span>
+        <span class="cc" onclick="showPage('clients')">Santeware</span>
+        <span class="cc" onclick="showPage('clients')">Peakvisory</span>
+        <span class="cc" onclick="showPage('clients')">Mittal Teas</span>
+        <span class="cc" onclick="showPage('clients')">Kretoverse</span>
+        <span class="cc" onclick="showPage('clients')">Gateway ERP</span>
+        <span class="cc" onclick="showPage('clients')">Let's Unbound</span>
+        <span class="cc" onclick="showPage('clients')">The VFX Institute</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-inner">
+      <div class="kpi-tile" onclick="showPage('results')"><div class="kpi-n"><em>55%</em></div><div class="kpi-l">Average Email Open Rate</div><div class="kpi-sub">vs. 21% industry average</div></div>
+      <div class="kpi-tile" onclick="showPage('results')"><div class="kpi-n">160<em>k+</em></div><div class="kpi-l">Emails Sent</div><div class="kpi-sub">Across all active campaigns</div></div>
+      <div class="kpi-tile" onclick="showPage('results')"><div class="kpi-n">79<em>k+</em></div><div class="kpi-l">Emails Opened</div><div class="kpi-sub">Verified inbox-level opens</div></div>
+      <div class="kpi-tile" onclick="showPage('results')"><div class="kpi-n">384<em>+</em></div><div class="kpi-l">Leads Delivered</div><div class="kpi-sub">Qualified positive responses</div></div>
+    </div>
+  </div>
+
+  <!-- CTA Band -->
+  <div class="cta-band">
+    <div class="cta-inner reveal">
+      <div class="eyebrow" style="justify-content:center;color:rgba(255,255,255,.4)"><span style="background:rgba(255,255,255,.2);display:block;width:18px;height:2px;border-radius:2px"></span>Get Started</div>
+      <h2 class="display" style="margin-bottom:14px">Ready to build a<br>predictable pipeline?</h2>
+      <p>Book a free 30-minute strategy call. We'll review your setup, find the gaps, and show you exactly how Leadceo would fuel your outbound.</p>
+      <div class="cta-form">
+        <input class="cta-field" type="email" placeholder="Your work email address"/>
+        <span class="btn btn-white" onclick="openModal('m-book')">Book Strategy Call <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+      </div>
+      <p class="cta-note">Free audit included · No commitment · Response within 24 hours</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div>
+        <p>B2B lead generation and email outreach. We identify the right prospects and start meaningful conversations so your team can focus on closing.</p>
+      </div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li><li><a onclick="showPage('clients')">Clients</a></li><li><a onclick="showPage('faq')">FAQ</a></li></ul></div>
+      <div class="foot-col"><h5>Services</h5><ul><li><a onclick="showPage('how')">Domain Warm-Up</a></li><li><a onclick="showPage('how')">ICP Targeting</a></li><li><a onclick="showPage('how')">Copywriting</a></li><li><a onclick="showPage('how')">Delivery</a></li><li><a onclick="showPage('how')">Reply Handling</a></li><li><a onclick="showPage('how')">Reporting</a></li></ul></div>
+      <div class="foot-col"><h5>Company</h5><ul><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li><li><a onclick="showPage('contact')">Contact</a></li><li><a onclick="openModal('m-privacy')">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span><span>Built for B2B sales teams.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <div class="eyebrow" style="color:rgba(255,255,255,.5)"><span style="background:rgba(255,255,255,.3);display:block;width:18px;height:2px;border-radius:2px"></span>About Leadceo</div>
+      <h1 class="display about-hero" style="background:none;padding:0;border:none">An extension of<br><span style="color:var(--teal3)">your sales team.</span></h1>
+      <p>We help B2B companies build a predictable pipeline of qualified prospects — so your team can focus entirely on closing deals and driving revenue.</p>
+    </div>
+  </div>
+
+  <div class="about-section" style="background:var(--bg)">
+    <div class="inner">
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <div class="eyebrow">Who We Are</div>
+          <h2 class="display">We fuel your pipeline.<br>You close the deals.</h2>
+          <div class="about-quote">
+            <p>Most business development and sales teams spend valuable time chasing cold prospects, nurturing outdated referral leads, and managing endless follow-ups. As a result, they have less time to focus on what they do best — <strong>building relationships, closing deals, and driving revenue.</strong></p>
+            <p style="margin-top:14px">That's where we come in. Think of Leadceo as an extension of your sales team. We identify the right prospects, start meaningful conversations, and consistently generate qualified opportunities for your business.</p>
+            <p style="margin-top:14px">While we keep your pipeline full, your sales team can focus on converting opportunities into customers.</p>
+          </div>
+          <div class="about-closer"><p>You close the deals. We fuel the pipeline.</p></div>
+        </div>
+        <div class="about-right reveal">
+          <div class="value-card"><div class="vc-ico">🎯</div><div><h4>Right Prospects, Every Time</h4><p>We don't spray and pray. Every lead list is researched, verified, and matched to your exact ICP before a single email is sent.</p></div></div>
+          <div class="value-card"><div class="vc-ico">💬</div><div><h4>Meaningful Conversations</h4><p>Our outreach is written to start real conversations — not to flood inboxes. Prospects reply because the message resonates.</p></div></div>
+          <div class="value-card"><div class="vc-ico gold-ico">📈</div><div><h4>Consistent, Predictable Pipeline</h4><p>Month after month, a steady flow of qualified opportunities so your pipeline never runs dry.</p></div></div>
+          <div class="value-card"><div class="vc-ico">🛡️</div><div><h4>Full Transparency</h4><p>Weekly reports and open communication. You always know exactly what's happening with your campaign.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="expertise-band">
+    <div class="eb-inner">
+      <div class="eb-left reveal">
+        <div class="eyebrow" style="color:var(--teal3)"><span style="background:var(--teal3)"></span>Our Expertise</div>
+        <h2 class="display" style="color:#fff;margin-bottom:16px">Campaigns built by<br>specialists.</h2>
+        <p>Our campaigns are managed by experienced lead generation specialists who have successfully executed hundreds of B2B email outreach campaigns and generated thousands of qualified leads across multiple industries.</p>
+        <p>At Leadceo, we've brought together proven expertise, industry experience, and data-driven strategies to help businesses build a consistent pipeline of high-quality opportunities.</p>
+        <div class="eb-highlight"><p>Every campaign is backed by professionals who understand what it takes to <strong>connect with decision-makers</strong>, start meaningful conversations, and <strong>create real business opportunities.</strong></p></div>
+      </div>
+      <div class="eb-right reveal">
+        <div class="eb-stat"><div class="eb-ico ico-t">📧</div><div><div class="eb-stat-n" data-count="160" data-suffix="k+">0</div><div class="eb-stat-l">Emails sent across all campaigns</div></div></div>
+        <div class="eb-stat"><div class="eb-ico ico-g">📬</div><div><div class="eb-stat-n" data-count="79" data-suffix="k+">0</div><div class="eb-stat-l">Emails opened (verified)</div></div></div>
+        <div class="eb-stat"><div class="eb-ico ico-a">🤝</div><div><div class="eb-stat-n" data-count="384" data-suffix="+">0</div><div class="eb-stat-l">Leads delivered to clients</div></div></div>
+        <div class="eb-stat"><div class="eb-ico ico-p">🏭</div><div><div class="eb-stat-n">8+</div><div class="eb-stat-l">Industries served</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div><p>B2B lead generation and email outreach specialists.</p></div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li></ul></div>
+      <div class="foot-col"><h5>Services</h5><ul><li><a onclick="showPage('how')">Domain Warm-Up</a></li><li><a onclick="showPage('how')">ICP Targeting</a></li><li><a onclick="showPage('how')">Copywriting</a></li><li><a onclick="showPage('how')">Delivery</a></li></ul></div>
+      <div class="foot-col"><h5>Company</h5><ul><li><a onclick="showPage('contact')">Contact Us</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li><li><a onclick="openModal('m-privacy')">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span><span>Built for B2B sales teams.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HOW IT WORKS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-how">
+  <div class="hiw-hero">
+    <div class="hiw-hero-inner">
+      <div class="eyebrow">Our Process</div>
+      <h1 class="display">End-to-end campaign<br>management — by us.</h1>
+      <p>We take complete ownership of your outbound campaign, from the very first technical setup to handing you a warm, qualified prospect ready for your team to take forward.</p>
+    </div>
+  </div>
+  <div class="hiw-steps">
+    <div class="steps-inner">
+      <div class="step-card reveal" onclick="openModal('m-warmup')"><div class="step-line"></div><div class="step-num">Step 01</div><div class="step-ico">🔥</div><h3>Domain Warm-Up</h3><p>We configure DNS, set up your sending infrastructure, and run a systematic warm-up — building sender reputation before a single outreach email goes out.</p><div class="step-more">Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div></div>
+      <div class="step-card reveal" onclick="openModal('m-targeting')"><div class="step-line"></div><div class="step-num">Step 02</div><div class="step-ico">🎯</div><h3>ICP &amp; Targeting</h3><p>We work with you to define your ideal customer profile, then build verified, high-intent lead lists — only the exact decision-makers worth starting a conversation with.</p><div class="step-more">Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div></div>
+      <div class="step-card reveal" onclick="openModal('m-copy')"><div class="step-line"></div><div class="step-num">Step 03</div><div class="step-ico">✍️</div><h3>Copywriting</h3><p>Our specialists craft personalised, high-converting email sequences — not generic templates. Every word is written to earn a reply from a busy decision-maker.</p><div class="step-more">Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div></div>
+      <div class="step-card reveal" onclick="openModal('m-delivery')"><div class="step-line"></div><div class="step-num">Step 04</div><div class="step-ico">📬</div><h3>Sending &amp; Delivery</h3><p>Optimised sending schedules, inbox rotation, bounce monitoring — we manage every technical lever to ensure your emails land in the primary inbox.</p><div class="step-more">Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div></div>
+      <div class="step-card reveal" onclick="openModal('m-replies')"><div class="step-line"></div><div class="step-num">Step 05</div><div class="step-ico">💬</div><h3>Reply Handling</h3><p>When a prospect responds positively, we manage the conversation up to securing that interest. From there, your team connects, checks availability, and arranges the meeting.</p><div class="step-more">Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div></div>
+      <div class="step-card reveal" onclick="openModal('m-reporting')"><div class="step-line"></div><div class="step-num">Step 06</div><div class="step-ico">📊</div><h3>Reporting &amp; Optimisation</h3><p>Weekly performance reports, A/B test results, and continuous refinement. Full visibility always — and we constantly push the numbers higher.</p><div class="step-more">Learn more <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div></div>
+    </div>
+  </div>
+  <div class="hiw-commitment">
+    <div class="commit-inner">
+      <div class="commit-left reveal">
+        <div class="eyebrow">Our Commitment</div>
+        <h2 class="display">We own every part<br>of the process.</h2>
+        <p>From the very first DNS record to the moment a warm prospect lands in your team's hands — Leadceo is responsible for every step. No gaps, no handoffs, no excuses.</p>
+        <div class="commit-box"><p>When we hand over a positive response, your team's job is to <strong style="color:var(--teal3)">connect directly with the prospect</strong>, confirm their availability, and arrange a virtual or in-person meeting — whichever works best for both parties.</p></div>
+      </div>
+      <div class="commit-right reveal">
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>DNS configuration and full technical setup</span></div>
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>Systematic domain warm-up (14–21 days)</span></div>
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>Verified, targeted lead lists — fresh every campaign</span></div>
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>Personalised copy per persona, A/B tested weekly</span></div>
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>Inbox rotation and deliverability management</span></div>
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>Reply handling up to confirmed positive interest</span></div>
+        <div class="check-item"><div class="ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span>Weekly transparent reports and monthly strategy review</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div><p>B2B lead generation and email outreach specialists.</p></div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li></ul></div>
+      <div class="foot-col"><h5>Process</h5><ul><li><a onclick="openModal('m-warmup')">Domain Warm-Up</a></li><li><a onclick="openModal('m-targeting')">ICP Targeting</a></li><li><a onclick="openModal('m-copy')">Copywriting</a></li><li><a onclick="openModal('m-delivery')">Delivery</a></li><li><a onclick="openModal('m-replies')">Reply Handling</a></li></ul></div>
+      <div class="foot-col"><h5>Company</h5><ul><li><a onclick="showPage('contact')">Contact Us</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     RESULTS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-results">
+  <div class="results-hero">
+    <div class="rh-inner">
+      <div class="eyebrow" style="color:rgba(255,255,255,.6)"><span style="background:rgba(255,255,255,.4);display:block;width:18px;height:2px;border-radius:2px"></span>Real Numbers</div>
+      <h1 class="display">The results speak<br>for themselves.</h1>
+      <p>These are real KPIs from our live campaigns — no inflated benchmarks, no invented figures.</p>
+    </div>
+  </div>
+  <div class="results-body">
+    <div class="rb-inner">
+      <div class="kpi-cards">
+        <div class="kpi-big-card reveal" onclick="openModal('m-kpi-open')">
+          <div class="kbc-line"></div>
+          <span class="kbc-tag">Open Rate KPI</span>
+          <div class="kbc-num">55%</div>
+          <div class="kbc-label">Average Email Open Rate</div>
+          <div class="kbc-desc">The industry average sits at approximately 21%. Our campaigns consistently run at 55% — more than double the benchmark — through technical optimisation and sharp subject line testing. Click to see exactly how we achieve this.</div>
+        </div>
+        <div class="kpi-big-card reveal" onclick="openModal('m-kpi-leads')">
+          <div class="kbc-line"></div>
+          <span class="kbc-tag">Lead Generation KPI</span>
+          <div class="kbc-num">384+</div>
+          <div class="kbc-label">Qualified Leads Delivered</div>
+          <div class="kbc-desc">Across all active campaigns, Leadceo has delivered over 384 warm, positive responses to clients — prospects who have expressed genuine interest and are ready for your team to take the conversation forward.</div>
+        </div>
+        <div class="kpi-big-card reveal" onclick="openModal('m-kpi-emails')">
+          <div class="kbc-line"></div>
+          <span class="kbc-tag">Volume KPI</span>
+          <div class="kbc-num">160k+</div>
+          <div class="kbc-label">Total Emails Sent</div>
+          <div class="kbc-desc">Over 160,000 targeted, verified outreach emails sent across all client campaigns. Every contact is researched and matched to the client's ICP — zero spray-and-pray.</div>
+        </div>
+        <div class="kpi-big-card reveal" onclick="openModal('m-kpi-opened')">
+          <div class="kbc-line"></div>
+          <span class="kbc-tag">Engagement KPI</span>
+          <div class="kbc-num">79k+</div>
+          <div class="kbc-label">Emails Opened</div>
+          <div class="kbc-desc">Of 160,000+ emails sent, over 79,000 were opened — a direct result of warm domains, proven subject line formulas, and optimal send timing across all campaigns.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="results-ring-section">
+    <div class="ring-inner">
+      <div class="sec-head reveal">
+        <div class="eyebrow" style="justify-content:center">Performance At a Glance</div>
+        <h2 class="display">Campaign health<br>across the board.</h2>
+      </div>
+      <div class="ring-cards">
+        <div class="ring-card reveal">
+          <div class="svg-ring">
+            <svg viewBox="0 0 90 90">
+              <circle class="ring-track" cx="45" cy="45" r="38"/>
+              <circle class="ring-fill" cx="45" cy="45" r="38" stroke="url(#rg1)" stroke-dasharray="238.76" stroke-dashoffset="238.76" data-target="55"/>
+              <defs><linearGradient id="rg1" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#0D7377"/><stop offset="100%" stop-color="#14BDBD"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div class="ring-n">55%</div>
+          <div class="ring-l">Open Rate</div>
+          <div class="ring-d">Our campaigns open at 55% — over 2× the industry average of 21%.</div>
+        </div>
+        <div class="ring-card reveal" style="animation-delay:.1s">
+          <div class="svg-ring">
+            <svg viewBox="0 0 90 90">
+              <circle class="ring-track" cx="45" cy="45" r="38"/>
+              <circle class="ring-fill" cx="45" cy="45" r="38" stroke="url(#rg2)" stroke-dasharray="238.76" stroke-dashoffset="238.76" data-target="97"/>
+              <defs><linearGradient id="rg2" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#E8C46A"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div class="ring-n">97%</div>
+          <div class="ring-l">Deliverability Rate</div>
+          <div class="ring-d">97% of sent emails successfully reach the recipient's inbox — not spam.</div>
+        </div>
+        <div class="ring-card reveal" style="animation-delay:.2s">
+          <div class="svg-ring">
+            <svg viewBox="0 0 90 90">
+              <circle class="ring-track" cx="45" cy="45" r="38"/>
+              <circle class="ring-fill" cx="45" cy="45" r="38" stroke="url(#rg3)" stroke-dasharray="238.76" stroke-dashoffset="238.76" data-target="83"/>
+              <defs><linearGradient id="rg3" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#0D7377"/><stop offset="100%" stop-color="#C9A84C"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div class="ring-n">8–10</div>
+          <div class="ring-l">Avg Qualified Responses / Month</div>
+          <div class="ring-d">Each month, clients typically receive 8–10 warm, positive responses from interested prospects.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div><p>B2B lead generation and email outreach specialists.</p></div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li></ul></div>
+      <div class="foot-col"><h5>Results</h5><ul><li><a onclick="openModal('m-kpi-open')">55% Open Rate</a></li><li><a onclick="openModal('m-kpi-emails')">160k+ Emails Sent</a></li><li><a onclick="openModal('m-kpi-opened')">79k+ Opened</a></li><li><a onclick="openModal('m-kpi-leads')">384+ Leads</a></li></ul></div>
+      <div class="foot-col"><h5>Company</h5><ul><li><a onclick="showPage('contact')">Contact Us</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CLIENTS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-clients">
+  <div class="clients-hero">
+    <div class="ch-inner">
+      <div class="eyebrow">Client Partners</div>
+      <h1 class="display">Businesses we're<br>currently working with.</h1>
+      <p>Eight growth-focused companies trust Leadceo to run their outbound engine — from domain warm-up to qualified lead delivery.</p>
+    </div>
+  </div>
+  <div class="clients-body">
+    <div class="clients-grid">
+      <div class="client-card reveal" onclick="openModal('m-mcloud')"><div class="cc-line"></div><div class="cc-init">MC</div><h4>M Cloud</h4><p>Cloud infrastructure &amp; managed services</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-santeware')"><div class="cc-line"></div><div class="cc-init">SW</div><h4>Santeware</h4><p>Healthcare software solutions</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-peakvisory')"><div class="cc-line"></div><div class="cc-init">PV</div><h4>Peakvisory</h4><p>Business advisory &amp; consulting</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-mittal')"><div class="cc-line"></div><div class="cc-init">MT</div><h4>Mittal Teas</h4><p>Premium tea exports &amp; B2B supply</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-kretoverse')"><div class="cc-line"></div><div class="cc-init">KV</div><h4>Kretoverse</h4><p>Digital marketing &amp; Web3 solutions</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-gateway')"><div class="cc-line"></div><div class="cc-init">GE</div><h4>Gateway ERP</h4><p>Enterprise resource planning software</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-unbound')"><div class="cc-line"></div><div class="cc-init">LU</div><h4>Let's Unbound</h4><p>Growth agency &amp; startup services</p><div class="cc-view">View details →</div></div>
+      <div class="client-card reveal" onclick="openModal('m-vfx')"><div class="cc-line"></div><div class="cc-init">VX</div><h4>The VFX Institute</h4><p>Visual effects &amp; animation education</p><div class="cc-view">View details →</div></div>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div><p>B2B lead generation and email outreach specialists.</p></div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li></ul></div>
+      <div class="foot-col"><h5>Clients</h5><ul><li><a onclick="openModal('m-mcloud')">M Cloud</a></li><li><a onclick="openModal('m-santeware')">Santeware</a></li><li><a onclick="openModal('m-peakvisory')">Peakvisory</a></li><li><a onclick="openModal('m-mittal')">Mittal Teas</a></li></ul></div>
+      <div class="foot-col"><h5>Company</h5><ul><li><a onclick="showPage('contact')">Contact Us</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FAQ PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <div class="faq-hero">
+    <div class="fh-inner">
+      <div class="eyebrow">FAQ</div>
+      <h1 class="display">Questions we<br>always get.</h1>
+      <p>Straightforward answers — no marketing language, no fluff.</p>
+    </div>
+  </div>
+  <div class="faq-body">
+    <div class="faq-inner">
+      <div class="faq-list">
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">What exactly does Leadceo handle end-to-end?<span class="fi-ico">+</span></button><div class="fi-a">We manage the entire outbound process — DNS &amp; mailbox setup, domain warm-up, ICP research, lead list building, email copywriting, sending &amp; deliverability management, A/B testing, and reply handling up to securing a positive response. Your team takes it from there to connect with the prospect and arrange a meeting.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">How long before we see results?<span class="fi-ico">+</span></button><div class="fi-a">The first 2–3 weeks are typically warm-up and setup. Most clients begin receiving positive replies and qualified interest by the end of week 3 or 4. Campaign performance typically accelerates in months 2 and 3 as we optimise based on live data.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">What is your average email open rate?<span class="fi-ico">+</span></button><div class="fi-a">Our campaigns consistently achieve a 55% average open rate — more than double the industry average of approximately 21%. We achieve this through thorough domain warm-up, plain-text email formatting, rigorous subject line A/B testing, optimised sending windows, and verified lead lists.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">How many leads can we expect per month?<span class="fi-ico">+</span></button><div class="fi-a">Our campaigns consistently generate 8–10 warm, positive responses per month on average. However, how many of those convert into meetings or closed deals depends on your team's follow-up speed, offer strength, and sales process — that part is in your hands once a prospect expresses interest.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">What happens after a prospect replies positively?<span class="fi-ico">+</span></button><div class="fi-a">We handle the conversation up to securing a positive response and confirmed interest. From there, your team connects with the prospect directly — checks their availability, and arranges a virtual or in-person meeting, whichever works for both parties.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">What industries do you work with?<span class="fi-ico">+</span></button><div class="fi-a">We work across a wide range of B2B industries including cloud &amp; technology, healthcare software, consulting, ERP, digital marketing, education, and professional services. If your business sells to other businesses, we can design and run a campaign for you.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">Is the contact data GDPR compliant?<span class="fi-ico">+</span></button><div class="fi-a">Yes. All contact data is sourced responsibly from publicly available, opted-in sources. We structure campaigns to comply with applicable email communication laws including GDPR and CAN-SPAM.</div></div>
+        <div class="fi"><button class="fi-q" onclick="toggleFaq(this)">How do you report on campaign performance?<span class="fi-ico">+</span></button><div class="fi-a">You receive a weekly performance report covering emails sent, open rates, reply rates, positive leads, and A/B test results. We hold a monthly strategy review call to discuss findings and plan the next phase of the campaign.</div></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div><p>B2B lead generation and email outreach specialists.</p></div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li></ul></div>
+      <div class="foot-col"><h5>Questions</h5><ul><li><a onclick="showPage('faq')">Process FAQ</a></li><li><a onclick="showPage('faq')">Results FAQ</a></li><li><a onclick="showPage('faq')">Industry FAQ</a></li></ul></div>
+      <div class="foot-col"><h5>Company</h5><ul><li><a onclick="showPage('contact')">Contact Us</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div class="conh-inner">
+      <div class="eyebrow" style="color:rgba(255,255,255,.5)"><span style="background:rgba(255,255,255,.3);display:block;width:18px;height:2px;border-radius:2px"></span>Get In Touch</div>
+      <h1 class="display" style="color:#fff">Let's talk about<br>your pipeline.</h1>
+      <p>Whether you have a question, want to explore working together, or simply want to understand if Leadceo is the right fit — we're happy to have a conversation.</p>
+    </div>
+  </div>
+  <div class="contact-body">
+    <div class="con-inner">
+      <div class="con-left reveal">
+        <div class="eyebrow">Contact Information</div>
+        <h2 class="display">We respond<br>within 24 hours.</h2>
+        <p>Fill in the form and we'll get back to you within one business day. Or drop us an email directly — whichever is easier for you.</p>
+        <div class="con-info">
+          <div class="con-item"><div class="con-item-ico">📧</div><span>Kamal.k@b2bleadsprovider.info</span></div>
+          <div class="con-item"><div class="con-item-ico">📅</div><span>Strategy calls: Monday–Friday, 10am–6pm</span></div>
+          <div class="con-item"><div class="con-item-ico">⏱</div><span>Response time: within 24 business hours</span></div>
+          <div class="con-item"><div class="con-item-ico">🆓</div><span>First strategy call is completely free</span></div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send us a message</h3>
+        <input class="form-input" type="text" placeholder="Your full name"/>
+        <input class="form-input" type="email" placeholder="Work email address"/>
+        <input class="form-input" type="text" placeholder="Company name"/>
+        <input class="form-input" type="text" placeholder="What's your primary goal? (e.g. more meetings, better pipeline)"/>
+        <textarea class="form-input" placeholder="Tell us about your business, your target market, and what you're looking to achieve..."></textarea>
+        <span class="btn btn-primary" style="width:100%;justify-content:center">Send Message →</span>
+        <p class="form-note">We read every message personally and respond within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="fl" onclick="showPage('home')"><div class="fl-gem"><svg viewBox="0 0 20 20"><path d="M4 10L10 4L16 10L10 16Z"/></svg></div>Leadceo</div><p>B2B lead generation and email outreach specialists.</p></div>
+      <div class="foot-col"><h5>Pages</h5><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('how')">How It Works</a></li><li><a onclick="showPage('results')">Results</a></li></ul></div>
+      <div class="foot-col"><h5>Contact</h5><ul><li><a onclick="showPage('contact')">Send a Message</a></li><li><a onclick="openModal('m-book')">Book a Call</a></li></ul></div>
+      <div class="foot-col"><h5>Legal</h5><ul><li><a onclick="openModal('m-privacy')">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leadceo. All rights reserved.</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALL MODALS
+══════════════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="closeBg(event)">
+
+  <div class="modal" id="m-book"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Free Strategy Call</span><h2>Let's talk about your pipeline.</h2><div class="m-rule"></div><p>In 30 minutes, we'll audit your current outreach, identify what's holding back your pipeline, and walk you through a realistic roadmap to consistent qualified leads.</p><ul><li>Full review of your existing outreach (if any)</li><li>Custom ICP discussion for your market</li><li>Realistic projection based on your niche and offer</li><li>No sales pressure — a straight, honest conversation</li></ul><div class="m-rule"></div><input class="form-input" type="text" placeholder="Your full name" style="margin-top:0"/><input class="form-input" type="email" placeholder="Work email address"/><input class="form-input" type="text" placeholder="Company name"/><span class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px">Send My Request →</span><p class="form-note">We respond within 24 hours · No commitment required</p></div>
+
+  <div class="modal" id="m-warmup"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Step 01 — Service</span><h2>Domain Warm-Up</h2><div class="m-rule"></div><p>Before a single outreach email is sent, your domain needs to earn trust with email providers. We run a systematic warm-up that builds sender reputation gradually — so your campaign launches with authority, not risk.</p><ul><li>DNS configuration: SPF, DKIM, DMARC records properly set</li><li>Dedicated sending domain and mailbox setup</li><li>Gradual volume ramp-up over 14–21 days</li><li>Continuous sender reputation monitoring throughout</li><li>Inbox placement testing before campaign go-live</li></ul><div class="m-rule"></div><p style="font-size:.8rem;color:var(--slate2)">Timeline: 2–3 weeks · Included in every engagement</p></div>
+
+  <div class="modal" id="m-targeting"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Step 02 — Service</span><h2>ICP &amp; Precision Targeting</h2><div class="m-rule"></div><p>The quality of your lead list determines everything downstream. We invest significant research into identifying exactly who your best customer is — and building filtered, verified lists of precisely those people.</p><ul><li>Ideal Customer Profile (ICP) definition with your team</li><li>Multi-signal filtering: industry, headcount, tech stack, geography</li><li>Decision-maker identification by title, seniority, and department</li><li>Email verification to 98%+ deliverability confidence</li><li>Fresh lead lists built per campaign — never recycled databases</li></ul></div>
+
+  <div class="modal" id="m-copy"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Step 03 — Service</span><h2>Expert Copywriting</h2><div class="m-rule"></div><p>Generic outreach templates get ignored. Our email sequences are written by specialists who understand B2B buying psychology and what actually prompts a reply from a busy decision-maker.</p><ul><li>Custom sequences per audience persona — not copy-paste templates</li><li>Pattern-interrupt subject lines tested for open rate performance</li><li>Short, direct, value-led email bodies that respect the reader's time</li><li>Multi-touch follow-up cadences (typically 5–7 touches)</li><li>Weekly A/B variants tested and iterated based on live data</li></ul></div>
+
+  <div class="modal" id="m-delivery"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Step 04 — Service</span><h2>Sending &amp; Delivery</h2><div class="m-rule"></div><p>Great copy means nothing if the email lands in spam. We manage every technical layer of the sending process to ensure maximum inbox placement.</p><ul><li>Inbox rotation across multiple sending accounts</li><li>Optimised send windows by timezone and target persona</li><li>Real-time bounce rate monitoring and auto-suppression</li><li>Spam trap detection and blacklist monitoring</li><li>Plain-text email priority for highest deliverability</li></ul></div>
+
+  <div class="modal" id="m-replies"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Step 05 — Service</span><h2>Reply Handling</h2><div class="m-rule"></div><p>When a prospect replies to one of our campaigns, we manage that conversation through to securing their positive interest.</p><ul><li>Positive replies monitored and responded to during business hours</li><li>We handle the initial back-and-forth to confirm genuine interest</li><li>Objection handling for borderline or hesitant responses</li><li>Once interest is confirmed, the prospect is handed to your team</li></ul><div class="m-rule"></div><p><strong style="color:var(--dark)">Your team's role:</strong> Once we hand over a warm, interested prospect, your team connects with them directly — checks their availability and arranges a virtual or in-person meeting, whichever works best.</p></div>
+
+  <div class="modal" id="m-reporting"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Step 06 — Service</span><h2>Reporting &amp; Optimisation</h2><div class="m-rule"></div><p>Full transparency, every week. You always know what's happening with your campaign — what's working, what we're testing, and what we're doing to improve performance.</p><ul><li>Weekly report: sends, opens, replies, leads delivered</li><li>Subject line and copy A/B test results with clear learnings</li><li>Deliverability health score and inbox placement data</li><li>ICP and messaging refinement based on real response patterns</li><li>Monthly strategy review to align on the next phase</li></ul></div>
+
+  <div class="modal" id="m-kpi-open"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Campaign KPI</span><h2>55% Average Email Open Rate</h2><div class="m-rule"></div><p>The industry average for cold email open rates sits at approximately 21%. Our campaigns consistently achieve <strong>55% — more than double the benchmark.</strong></p><p>How we achieve this:</p><ul><li>Thorough domain warm-up before any campaign email is sent</li><li>Subject line A/B testing every week based on live data</li><li>Plain-text email formatting that bypasses spam filters</li><li>Sending at high-intent windows (Tuesday–Thursday mornings)</li><li>Strict list hygiene — we only send to verified, active inboxes</li></ul><div class="m-stats"><div class="ms"><div class="ms-n">55%</div><div class="ms-l">Our Open Rate</div></div><div class="ms"><div class="ms-n">21%</div><div class="ms-l">Industry Average</div></div><div class="ms"><div class="ms-n">2.6×</div><div class="ms-l">Better Than Avg</div></div></div></div>
+
+  <div class="modal" id="m-kpi-emails"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Campaign KPI</span><h2>160,000+ Emails Sent</h2><div class="m-rule"></div><p>Across all client campaigns, Leadceo has sent over 160,000 outreach emails — each targeted, verified, and personalised to the recipient's role and industry.</p><ul><li>Every email is sent from warmed-up, reputation-managed domains</li><li>Sending volumes are controlled to protect deliverability</li><li>All contacts are verified before sending — zero spray-and-pray</li><li>Campaigns span multiple clients and industries</li></ul><div class="m-stats"><div class="ms"><div class="ms-n">160k+</div><div class="ms-l">Emails Sent</div></div><div class="ms"><div class="ms-n">97%</div><div class="ms-l">Deliverability</div></div><div class="ms"><div class="ms-n">8+</div><div class="ms-l">Active Clients</div></div></div></div>
+
+  <div class="modal" id="m-kpi-opened"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Campaign KPI</span><h2>79,000+ Emails Opened</h2><div class="m-rule"></div><p>Of the 160,000+ emails sent, more than 79,000 have been opened — representing a 55% average open rate across all active campaigns.</p><ul><li>Opens tracked at inbox level (not aggregated estimates)</li><li>Open patterns inform and refine our send time strategy per audience</li><li>High open rates directly improve reply rates downstream</li></ul><div class="m-stats"><div class="ms"><div class="ms-n">79k+</div><div class="ms-l">Emails Opened</div></div><div class="ms"><div class="ms-n">160k</div><div class="ms-l">Emails Sent</div></div><div class="ms"><div class="ms-n">55%</div><div class="ms-l">Open Rate</div></div></div></div>
+
+  <div class="modal" id="m-kpi-leads"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Campaign KPI</span><h2>384+ Leads Delivered</h2><div class="m-rule"></div><p>Across all campaigns, Leadceo has delivered more than 384 qualified leads — prospects who responded positively and expressed genuine interest in the client's offering.</p><p>We hand over a warm, interested prospect. What happens next — the meeting, the pitch, and the close — depends on your team's sales process. Our job is to ensure the opportunity reaches your hands.</p><ul><li>All leads are positive, opt-in responses — not scraped contacts</li><li>Leads are passed with full conversation context</li><li>Delivered across 8+ industries and multiple geographies</li></ul><div class="m-stats"><div class="ms"><div class="ms-n">384+</div><div class="ms-l">Leads Delivered</div></div><div class="ms"><div class="ms-n">8+</div><div class="ms-l">Industries</div></div><div class="ms"><div class="ms-n">8–10</div><div class="ms-l">Avg / Month</div></div></div></div>
+
+  <!-- Clients -->
+  <div class="modal" id="m-mcloud"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>M Cloud</h2><div class="m-rule"></div><p>M Cloud is a cloud infrastructure and managed services company. Leadceo runs their B2B outreach targeting IT decision-makers at mid-market businesses exploring cloud migration and managed hosting solutions.</p><ul><li><strong>Target:</strong> IT Directors, CTOs, Heads of Infrastructure</li><li><strong>Campaign:</strong> Multi-touch cold email</li><li><strong>Focus:</strong> Cloud migration, cost efficiency, managed service reliability</li></ul></div>
+  <div class="modal" id="m-santeware"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>Santeware</h2><div class="m-rule"></div><p>Santeware builds software solutions for the healthcare industry. Leadceo's campaign targets clinic owners, hospital administrators, and operations managers.</p><ul><li><strong>Target:</strong> Clinic owners, Hospital administrators, COOs</li><li><strong>Campaign:</strong> Educational, value-first cold email</li><li><strong>Focus:</strong> Patient management, billing efficiency, compliance</li></ul></div>
+  <div class="modal" id="m-peakvisory"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>Peakvisory</h2><div class="m-rule"></div><p>Peakvisory is a business advisory and consulting firm. We help them reach founders and executives looking for experienced strategic support.</p><ul><li><strong>Target:</strong> Founders, CEOs, Managing Directors</li><li><strong>Campaign:</strong> Value-led email with case study follow-ups</li><li><strong>Focus:</strong> Business strategy, growth consulting, exit planning</li></ul></div>
+  <div class="modal" id="m-mittal"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>Mittal Teas</h2><div class="m-rule"></div><p>Mittal Teas is a premium tea brand focused on B2B bulk supply and exports. Our campaign targets wholesale buyers, importers, and hospitality procurement teams.</p><ul><li><strong>Target:</strong> Procurement managers, Importers, Hotel F&amp;B buyers</li><li><strong>Campaign:</strong> Product-led outreach with sampling offers</li><li><strong>Focus:</strong> Premium quality, export capability, consistent bulk supply</li></ul></div>
+  <div class="modal" id="m-kretoverse"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>Kretoverse</h2><div class="m-rule"></div><p>Kretoverse operates in digital marketing and Web3 solutions. We target brands looking for digital transformation and specialist growth partners.</p><ul><li><strong>Target:</strong> CMOs, Brand Managers, Startup Founders</li><li><strong>Campaign:</strong> Results-led outreach with portfolio examples</li><li><strong>Focus:</strong> Web3 strategy, performance marketing, digital brand growth</li></ul></div>
+  <div class="modal" id="m-gateway"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>Gateway ERP</h2><div class="m-rule"></div><p>Gateway ERP provides ERP software for manufacturing, trading, and distribution businesses. We reach operations leaders ready to modernise their systems.</p><ul><li><strong>Target:</strong> COOs, Operations Managers, Business Owners (SMEs)</li><li><strong>Campaign:</strong> Pain-point led cold email</li><li><strong>Focus:</strong> ERP modernisation, inventory management, cost reduction</li></ul></div>
+  <div class="modal" id="m-unbound"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>Let's Unbound</h2><div class="m-rule"></div><p>Let's Unbound is a growth agency serving startups and scaling companies. We help them reach funded startups that need a reliable growth partner.</p><ul><li><strong>Target:</strong> Startup Founders, Heads of Growth</li><li><strong>Campaign:</strong> Challenger-style outreach</li><li><strong>Focus:</strong> Acquisition strategy, retention, product-led growth</li></ul></div>
+  <div class="modal" id="m-vfx"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Client Partner</span><h2>The VFX Institute</h2><div class="m-rule"></div><p>The VFX Institute specialises in visual effects and animation training. Our campaign reaches creative professionals and corporate training buyers in media and entertainment.</p><ul><li><strong>Target:</strong> Creative professionals, HR &amp; L&amp;D heads at media companies</li><li><strong>Campaign:</strong> Outcome-led outreach with career and placement data</li><li><strong>Focus:</strong> Career transformation, industry-grade skills, corporate training</li></ul></div>
+
+  <div class="modal" id="m-privacy"><button class="modal-close" onclick="closeModal()">✕</button><span class="m-eye">Legal</span><h2>Privacy Policy</h2><div class="m-rule"></div><p>Leadceo is committed to handling your data responsibly. Information submitted via this website is used solely to respond to your enquiry and, where agreed, to set up your campaign.</p><ul><li>We do not sell or share your personal data with third parties</li><li>Data is stored securely, accessible only to our team</li><li>You may request deletion of your information at any time</li><li>All email communications include an opt-out option</li></ul><div class="m-rule"></div><p style="font-size:.8rem;color:var(--slate2)">Questions? Contact us at Kamal.k@b2bleadsprovider.info</p></div>
+</div>
+
+<script>
+/* ── PAGE ROUTER ── */
+const pages = ['home','about','how','results','clients','faq','contact'];
+function showPage(id) {
+  pages.forEach(p => {
+    document.getElementById('page-'+p).classList.remove('active');
+    const nl = document.getElementById('nl-'+p);
+    if(nl) nl.classList.remove('active');
+  });
+  document.getElementById('page-'+id).classList.add('active');
+  const nl = document.getElementById('nl-'+id);
+  if(nl) nl.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  // trigger reveals on new page
+  setTimeout(initReveals,50);
+  // trigger rings on results page
+  if(id==='results') setTimeout(animateRings,300);
+  // trigger counters on about page
+  if(id==='about') setTimeout(runCounters,300);
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('raised',window.scrollY>8);
+});
+
+/* ── REVEAL ── */
+function initReveals(){
+  const els = document.querySelectorAll('.page.active .reveal');
+  const ro = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});
+  },{threshold:0.1});
+  els.forEach(el=>{ if(!el.classList.contains('vis')) ro.observe(el); });
+}
+initReveals();
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  const item=btn.closest('.fi');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+/* ── MODAL ── */
+function openModal(id){
+  document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
+  const m=document.getElementById(id);
+  if(!m)return;
+  m.style.display='block';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeBg(e){if(e.target===document.getElementById('overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ── COUNTERS ── */
+let countersRan=false;
+function runCounters(){
+  if(countersRan)return; countersRan=true;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=+el.dataset.count, suffix=el.dataset.suffix||'';
+    let n=0; const step=target/55;
+    const iv=setInterval(()=>{n=Math.min(n+step,target);el.textContent=Math.floor(n)+suffix;if(n>=target)clearInterval(iv);},20);
+  });
+}
+
+/* ── RINGS ── */
+let ringsRan=false;
+function animateRings(){
+  if(ringsRan)return; ringsRan=true;
+  document.querySelectorAll('.ring-fill').forEach(c=>{
+    const pct=parseFloat(c.dataset.target)/100;
+    const circ=238.76;
+    setTimeout(()=>c.style.strokeDashoffset=(circ-(circ*pct)),100);
+  });
+}
+
+/* ── INIT NAV ACTIVE STATE ── */
+document.getElementById('nl-home').classList.add('active');
+</script>
+</body>
+</html>
